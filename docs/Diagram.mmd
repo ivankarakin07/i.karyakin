@@ -1,0 +1,66 @@
+erDiagram
+    license_category {
+        bigint license_category_id PK
+        text code UK
+        text title
+        integer min_hours
+    }
+
+    student {
+        bigint student_id PK
+        bigint license_category_id FK
+        text full_name
+        text phone UK
+        date birth_date
+        date enrolled_date
+    }
+
+    instructor {
+        bigint instructor_id PK
+        bigint license_category_id FK
+        text full_name
+        text phone UK
+        numeric hourly_rate
+        boolean is_active
+    }
+
+    training_car {
+        bigint training_car_id PK
+        bigint license_category_id FK
+        text plate_number UK
+        text brand_model
+        text transmission
+    }
+
+    driving_lesson {
+        bigint driving_lesson_id PK
+        bigint student_id FK
+        bigint instructor_id FK
+        bigint training_car_id FK
+        tstzrange lesson_period
+        text status
+        integer score
+    }
+
+    extra_service {
+        bigint extra_service_id PK
+        text title UK
+        numeric price
+    }
+
+    lesson_service {
+        bigint lesson_service_id PK
+        bigint driving_lesson_id FK
+        bigint extra_service_id FK
+    }
+
+    license_category ||--o{ student : "1 : N"
+    license_category ||--o{ instructor : "1 : N"
+    license_category ||--o{ training_car : "1 : N"
+
+    student ||--o{ driving_lesson : "1 : N"
+    instructor ||--o{ driving_lesson : "1 : N"
+    training_car ||--o{ driving_lesson : "1 : N"
+
+    driving_lesson ||--o{ lesson_service : "1 : N"
+    extra_service ||--o{ lesson_service : "1 : N"

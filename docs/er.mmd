@@ -1,9 +1,0 @@
-erDiagram
-    license_category ||--o{ student : "1 : N"
-    license_category ||--o{ instructor : "1 : N"
-    license_category ||--o{ training_car : "1 : N"
-    student ||--o{ driving_lesson : "1 : N"
-    instructor ||--o{ driving_lesson : "1 : N"
-    training_car ||--o{ driving_lesson : "1 : N"
-    driving_lesson ||--o{ lesson_service : "1 : N"
-    extra_service ||--o{ lesson_service : "1 : N"
